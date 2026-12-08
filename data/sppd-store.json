@@ -1,0 +1,389 @@
+{
+  "instansi": {
+    "namaInstansiInduk": "PEMERINTAH PROVINSI KEPULAUAN BANGKA BELITUNG · DINAS PENDIDIKAN",
+    "namaUnitKerja": "SMK NEGERI 1 KOBA",
+    "alamat": "Jl. Raya Bypass Koba, Kec. Koba, Kab. Bangka Tengah, Kep. Bangka Belitung 33681",
+    "telepon": "(0718) 7362014",
+    "email": "info@smkn1koba.sch.id",
+    "website": "https://smkn1koba.sch.id",
+    "kotaKedudukan": "Koba",
+    "kodeSatker": "417205",
+    "kopSuratImage": "",
+    "pejabatDefault": {
+      "nama": "SYAHRYANTO, S.T., M.Pd.",
+      "nip": "19770826 200604 1 005",
+      "jabatan": "Kepala SMKN 1 Koba",
+      "pangkat": "Pembina Tk. I / IVb"
+    },
+    "ppkDefault": {
+      "nama": "SYAHRYANTO, S.T., M.Pd.",
+      "nip": "19770826 200604 1 005",
+      "jabatan": "Kepala SMKN 1 Koba",
+      "pangkat": "Pembina Tk. I / IVb"
+    }
+  },
+  "records": [
+    {
+      "id": "sppd-2026-001",
+      "nomorSuratTugas": "800/014/SMKN1-KOBA/XII/2026",
+      "nomorSppd": "090/014/SMKN1-KOBA/XII/2026",
+      "tanggalSurat": "2026-12-01",
+      "status": "Terverifikasi",
+      "pelaksana": {
+        "nama": "Dimas Prasetyo, S.Kom., M.T.",
+        "nip": "19890512 201402 1 003",
+        "pangkat": "Penata / III.c",
+        "golongan": "Golongan III",
+        "jabatan": "Wakil Kepala Sekolah Bidang Kurikulum",
+        "unitKerja": "SMK Negeri 1 Koba"
+      },
+      "pengikut": [
+        {
+          "id": "peng-1",
+          "nama": "Nadia Putri Maharani, S.Pd.",
+          "nip": "19941108 201903 2 006",
+          "jabatan": "Guru Produktif RPL"
+        }
+      ],
+      "dasarSurat": "Undangan Dinas Pendidikan Provinsi Kepulauan Bangka Belitung Nomor 421.5/4821/DISDIK tanggal 25 November 2026 perihal Rapat Koordinasi Implementasi Kurikulum Merdeka SMK.",
+      "maksudPerjalanan": "Mengikuti rapat koordinasi penyelarasan kurikulum industri dan uji kompetensi keahlian SMK tingkat Provinsi Kepulauan Bangka Belitung.",
+      "kotaAsal": "Koba",
+      "provinsiTujuan": "Kepulauan Bangka Belitung",
+      "kotaTujuan": "Pangkalpinang",
+      "modaTransportasi": "Kendaraan Dinas",
+      "tingkatBiaya": "Tingkat C (Penata - Pengatur / Golongan I-III)",
+      "tanggalBerangkat": "2026-12-03",
+      "tanggalKembali": "2026-12-05",
+      "lamaHari": 3,
+      "kodeAkun": "524111 · Belanja Perjalanan Dinas Biasa",
+      "pejabatPenandatangan": {
+        "nama": "SYAHRYANTO, S.T., M.Pd.",
+        "nip": "19770826 200604 1 005",
+        "jabatan": "Kepala SMKN 1 Koba",
+        "pangkat": "Pembina Tk. I / IVb"
+      },
+      "ppk": {
+        "nama": "SYAHRYANTO, S.T., M.Pd.",
+        "nip": "19770826 200604 1 005",
+        "jabatan": "Kepala SMKN 1 Koba",
+        "pangkat": "Pembina Tk. I / IVb"
+      },
+      "biaya": {
+        "uangHarianPerHari": 410000,
+        "jumlahHari": 3,
+        "totalUangHarian": 1230000,
+        "tarifPenginapanPerMalam": 1057000,
+        "jumlahMalam": 2,
+        "menginapDiHotel": true,
+        "totalPenginapan": 2114000,
+        "tiketTransportUtama": 450000,
+        "transportLokal": 0,
+        "totalTransport": 450000,
+        "uangRepresentasiPerHari": 0,
+        "totalRepresentasi": 0,
+        "pengeluaranRiil": [
+          {
+            "id": "riil-1",
+            "uraian": "BBM Kendaraan Dinas Koba – Pangkalpinang PP",
+            "jumlah": 220000,
+            "buktiNomor": "SPBU-PGK-1102"
+          }
+        ],
+        "totalPengeluaranRiil": 220000,
+        "totalBiaya": 4014000
+      },
+      "tte": {
+        "signed": true,
+        "signatureId": "TTE-2026-014A9B",
+        "hashSha256": "a6fe4d0e97321991074439e06a79f1244c61428011d6a9c194eb30c3d309679e",
+        "signedAt": "2026-12-01T09:15:00.000Z",
+        "signerName": "SYAHRYANTO, S.T., M.Pd.",
+        "signerNip": "19770826 200604 1 005",
+        "signerTitle": "Kepala SMKN 1 Koba",
+        "certificateAuthority": "BSrE - BSSN Sertifikat Elektronik Instansi",
+        "algorithm": "SHA-256 / RSA-PSS-2048",
+        "verificationUrl": "#verifikasi/TTE-2026-014A9B"
+      },
+      "lpj": {
+        "tanggalLaporan": "2026-12-06",
+        "ringkasanKegiatan": "Telah dilaksanakan penyelarasan skema LSP-P1 dan jadwal uji kompetensi keahlian bersama Dinas Pendidikan Provinsi Kepulauan Bangka Belitung.",
+        "hasilDicapai": "Berita acara kesepakatan skema sertifikasi kompetensi siswa dan jadwal verifikasi TUK ditandatangani.",
+        "pejabatDitemui": "Drs. Bambang Sutrisno, M.Pd. (Kabid Pembinaan SMK)",
+        "instansiTujuan": "Dinas Pendidikan Provinsi Kepulauan Bangka Belitung",
+        "realisasiTransport": 450000,
+        "realisasiPenginapan": 1980000,
+        "realisasiUangHarian": 1230000,
+        "realisasiLainnya": 220000,
+        "totalRealisasi": 3880000,
+        "selisihAnggaran": 134000,
+        "buktiPendukung": [
+          {
+            "id": "bkt-1",
+            "namaDokumen": "Struk BBM Koba – Pangkalpinang PP",
+            "kategori": "Transportasi",
+            "nomorReferensi": "SPBU-PGK-1102",
+            "nominal": 220000,
+            "terlampir": true
+          },
+          {
+            "id": "bkt-2",
+            "namaDokumen": "Invoice Hotel 2 Malam (Pangkalpinang)",
+            "kategori": "Penginapan",
+            "nomorReferensi": "INV-HTL-2026-991",
+            "nominal": 1980000,
+            "terlampir": true
+          },
+          {
+            "id": "bkt-3",
+            "namaDokumen": "Lembar SPPD Visum Basah / Elektronik Tujuan",
+            "kategori": "Administrasi",
+            "nomorReferensi": "SPPD-014-VISUM",
+            "nominal": 0,
+            "terlampir": true
+          },
+          {
+            "id": "bkt-4",
+            "namaDokumen": "Dokumentasi Rapat & Daftar Hadir",
+            "kategori": "Dokumentasi",
+            "nomorReferensi": "DOC-PGK-0312",
+            "nominal": 0,
+            "terlampir": false
+          }
+        ],
+        "catatanBendahara": "Bukti penginapan dan BBM telah sesuai pagu SBM.",
+        "statusVerifikasiLpj": "Diperiksa"
+      },
+      "createdAt": "2026-12-01T08:30:00.000Z",
+      "updatedAt": "2026-12-01T09:15:00.000Z"
+    },
+    {
+      "id": "sppd-2026-003",
+      "nomorSuratTugas": "800/016/SMKN1-KOBA/XII/2026",
+      "nomorSppd": "090/016/SMKN1-KOBA/XII/2026",
+      "tanggalSurat": "2026-12-01",
+      "status": "Menunggu TTE",
+      "pelaksana": {
+        "nama": "Siti Aminah, S.Pd.",
+        "nip": "19860917 201001 2 004",
+        "pangkat": "Penata Tk. I / III.d",
+        "golongan": "Golongan III",
+        "jabatan": "Bendahara BOS & Pengelola Keuangan",
+        "unitKerja": "SMK Negeri 1 Koba"
+      },
+      "pengikut": [],
+      "dasarSurat": "Surat Edaran BPKAD Kab. Bangka Tengah tanggal 30 November 2026 tentang Rekonsiliasi Laporan Keuangan Akhir Tahun.",
+      "maksudPerjalanan": "Melaksanakan rekonsiliasi realisasi anggaran operasional dan pelaporan aset sekolah di Pangkalpinang.",
+      "kotaAsal": "Koba",
+      "provinsiTujuan": "Kepulauan Bangka Belitung",
+      "kotaTujuan": "Pangkalpinang",
+      "modaTransportasi": "Transportasi Darat / Bus",
+      "tingkatBiaya": "Tingkat C (Penata - Pengatur / Golongan I-III)",
+      "tanggalBerangkat": "2026-12-08",
+      "tanggalKembali": "2026-12-09",
+      "lamaHari": 2,
+      "kodeAkun": "524111 · Belanja Perjalanan Dinas Biasa",
+      "pejabatPenandatangan": {
+        "nama": "SYAHRYANTO, S.T., M.Pd.",
+        "nip": "19770826 200604 1 005",
+        "jabatan": "Kepala SMKN 1 Koba",
+        "pangkat": "Pembina Tk. I / IVb"
+      },
+      "ppk": {
+        "nama": "SYAHRYANTO, S.T., M.Pd.",
+        "nip": "19770826 200604 1 005",
+        "jabatan": "Kepala SMKN 1 Koba",
+        "pangkat": "Pembina Tk. I / IVb"
+      },
+      "biaya": {
+        "uangHarianPerHari": 410000,
+        "jumlahHari": 2,
+        "totalUangHarian": 820000,
+        "tarifPenginapanPerMalam": 1057000,
+        "jumlahMalam": 1,
+        "menginapDiHotel": true,
+        "totalPenginapan": 1057000,
+        "tiketTransportUtama": 550000,
+        "transportLokal": 120000,
+        "totalTransport": 670000,
+        "uangRepresentasiPerHari": 0,
+        "totalRepresentasi": 0,
+        "pengeluaranRiil": [],
+        "totalPengeluaranRiil": 0,
+        "totalBiaya": 2547000
+      },
+      "tte": {
+        "signed": false,
+        "signatureId": "",
+        "hashSha256": "",
+        "signedAt": "",
+        "signerName": "SYAHRYANTO, S.T., M.Pd.",
+        "signerNip": "19770826 200604 1 005",
+        "signerTitle": "Kepala SMKN 1 Koba",
+        "certificateAuthority": "BSrE - BSSN Sertifikat Elektronik Instansi",
+        "algorithm": "SHA-256 / RSA-PSS-2048",
+        "verificationUrl": ""
+      },
+      "lpj": {
+        "tanggalLaporan": "",
+        "ringkasanKegiatan": "",
+        "hasilDicapai": "",
+        "pejabatDitemui": "",
+        "instansiTujuan": "Dinas Pendidikan / BPKAD Provinsi Kep. Bangka Belitung",
+        "realisasiTransport": 670000,
+        "realisasiPenginapan": 1057000,
+        "realisasiUangHarian": 820000,
+        "realisasiLainnya": 0,
+        "totalRealisasi": 2547000,
+        "selisihAnggaran": 0,
+        "buktiPendukung": [
+          {
+            "id": "bkt-301",
+            "namaDokumen": "Kuitansi Transportasi Darat PP",
+            "kategori": "Transportasi",
+            "nomorReferensi": "",
+            "nominal": 550000,
+            "terlampir": false
+          },
+          {
+            "id": "bkt-302",
+            "namaDokumen": "Invoice Penginapan Hotel (1 Malam)",
+            "kategori": "Penginapan",
+            "nomorReferensi": "",
+            "nominal": 1057000,
+            "terlampir": false
+          },
+          {
+            "id": "bkt-303",
+            "namaDokumen": "Lembar SPPD Bertanda Tangan Tujuan",
+            "kategori": "Administrasi",
+            "nomorReferensi": "",
+            "nominal": 0,
+            "terlampir": false
+          }
+        ],
+        "catatanBendahara": "",
+        "statusVerifikasiLpj": "Belum Diajukan"
+      },
+      "createdAt": "2026-12-01T11:00:00.000Z",
+      "updatedAt": "2026-12-01T11:00:00.000Z"
+    },
+    {
+      "id": "sppd-2026-002",
+      "nomorSuratTugas": "800/015/SMKN1-KOBA/XI/2026",
+      "nomorSppd": "090/015/SMKN1-KOBA/XI/2026",
+      "tanggalSurat": "2026-11-22",
+      "status": "LPJ Selesai",
+      "pelaksana": {
+        "nama": "SYAHRYANTO, S.T., M.Pd.",
+        "nip": "19770826 200604 1 005",
+        "pangkat": "Pembina Tk. I / IVb",
+        "golongan": "Golongan IV",
+        "jabatan": "Kepala SMKN 1 Koba",
+        "unitKerja": "SMK Negeri 1 Koba"
+      },
+      "pengikut": [],
+      "dasarSurat": "Undangan Direktorat SMK Kemendikbudristek Nomor 112/D4/2026 tentang Forum Nasional Penguatan SMK Pusat Keunggulan.",
+      "maksudPerjalanan": "Menghadiri rapat koordinasi nasional penguatan program SMK Pusat Keunggulan dan kemitraan industri di Jakarta.",
+      "kotaAsal": "Koba",
+      "provinsiTujuan": "DKI Jakarta",
+      "kotaTujuan": "Jakarta Pusat",
+      "modaTransportasi": "Pesawat Udara",
+      "tingkatBiaya": "Tingkat B (Pembina / Golongan IV)",
+      "tanggalBerangkat": "2026-11-24",
+      "tanggalKembali": "2026-11-27",
+      "lamaHari": 4,
+      "kodeAkun": "524111 · Belanja Perjalanan Dinas Biasa",
+      "pejabatPenandatangan": {
+        "nama": "SYAHRYANTO, S.T., M.Pd.",
+        "nip": "19770826 200604 1 005",
+        "jabatan": "Kepala SMKN 1 Koba",
+        "pangkat": "Pembina Tk. I / IVb"
+      },
+      "ppk": {
+        "nama": "SYAHRYANTO, S.T., M.Pd.",
+        "nip": "19770826 200604 1 005",
+        "jabatan": "Kepala SMKN 1 Koba",
+        "pangkat": "Pembina Tk. I / IVb"
+      },
+      "biaya": {
+        "uangHarianPerHari": 530000,
+        "jumlahHari": 4,
+        "totalUangHarian": 2120000,
+        "tarifPenginapanPerMalam": 992000,
+        "jumlahMalam": 3,
+        "menginapDiHotel": true,
+        "totalPenginapan": 2976000,
+        "tiketTransportUtama": 2450000,
+        "transportLokal": 340000,
+        "totalTransport": 2790000,
+        "uangRepresentasiPerHari": 150000,
+        "totalRepresentasi": 600000,
+        "pengeluaranRiil": [
+          {
+            "id": "riil-2",
+            "uraian": "Transportasi Bandara Depati Amir & Soekarno-Hatta",
+            "jumlah": 245000,
+            "buktiNomor": "BDR-PGK-441"
+          }
+        ],
+        "totalPengeluaranRiil": 245000,
+        "totalBiaya": 8731000
+      },
+      "tte": {
+        "signed": true,
+        "signatureId": "TTE-2026-015C7E",
+        "hashSha256": "ca89e06764f7d2cb5bcc900ae1e3c947de9041853bcfdc5ff2f62c7d7ff43f47",
+        "signedAt": "2026-11-22T14:20:00.000Z",
+        "signerName": "SYAHRYANTO, S.T., M.Pd.",
+        "signerNip": "19770826 200604 1 005",
+        "signerTitle": "Kepala SMKN 1 Koba",
+        "certificateAuthority": "BSrE - BSSN Sertifikat Elektronik Instansi",
+        "algorithm": "SHA-256 / RSA-PSS-2048",
+        "verificationUrl": "#verifikasi/TTE-2026-015C7E"
+      },
+      "lpj": {
+        "tanggalLaporan": "2026-11-29",
+        "ringkasanKegiatan": "Rapat koordinasi nasional SMK Pusat Keunggulan berjalan lancar selama 4 hari kalender dengan penandatanganan komitmen kemitraan DUDI.",
+        "hasilDicapai": "Penetapan alokasi bantuan peralatan praktik kejuruan untuk tahun anggaran berikutnya.",
+        "pejabatDitemui": "Direktur Pembinaan SMK Kemendikbudristek",
+        "instansiTujuan": "Direktorat SMK Jakarta",
+        "realisasiTransport": 2790000,
+        "realisasiPenginapan": 2700000,
+        "realisasiUangHarian": 2120000,
+        "realisasiLainnya": 845000,
+        "totalRealisasi": 8455000,
+        "selisihAnggaran": 276000,
+        "buktiPendukung": [
+          {
+            "id": "bkt-201",
+            "namaDokumen": "E-Ticket & Boarding Pass PP (PGK - CGK)",
+            "kategori": "Transportasi",
+            "nomorReferensi": "GA-137-PGK-9921",
+            "nominal": 2450000,
+            "terlampir": true
+          },
+          {
+            "id": "bkt-202",
+            "namaDokumen": "Folio Invoice Hotel 3 Malam (Jakarta)",
+            "kategori": "Penginapan",
+            "nomorReferensi": "HTL-JKT-88120",
+            "nominal": 2700000,
+            "terlampir": true
+          },
+          {
+            "id": "bkt-203",
+            "namaDokumen": "Lembar Visum SPPD & Notulensi Forum",
+            "kategori": "Administrasi",
+            "nomorReferensi": "SPPD-015-FINAL",
+            "nominal": 0,
+            "terlampir": true
+          }
+        ],
+        "catatanBendahara": "Sisa anggaran penginapan telah disetor kembali ke kas daerah/sekolah.",
+        "statusVerifikasiLpj": "Disetujui"
+      },
+      "createdAt": "2026-11-22T10:00:00.000Z",
+      "updatedAt": "2026-11-29T16:40:00.000Z"
+    }
+  ]
+}

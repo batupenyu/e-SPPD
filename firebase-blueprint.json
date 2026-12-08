@@ -1,0 +1,594 @@
+{
+  "entities": {
+    "SppdRecord": {
+      "title": "SppdRecord",
+      "description": "Dokumen perjalanan dinas (Surat Tugas, SPPD, Rincian Biaya SBM/SSH, TTE, dan LPJ).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID unik dokumen SPPD",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik dokumen",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nomorSuratTugas": {
+          "type": "string",
+          "description": "Nomor resmi Surat Tugas",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "nomorSppd": {
+          "type": "string",
+          "description": "Nomor resmi SPPD",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "tanggalSurat": {
+          "type": "string",
+          "description": "Tanggal penerbitan surat (YYYY-MM-DD)",
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "description": "Status alur dokumen perjalanan dinas",
+          "enum": ["Draft", "Menunggu TTE", "Terverifikasi", "LPJ Selesai"]
+        },
+        "jenisPerjalanan": {
+          "type": "string",
+          "description": "Kategori jenis perjalanan dinas",
+          "enum": ["Luar Provinsi", "Dalam Provinsi", "Dalam Kota", "Diklat"]
+        },
+        "pelaksana": {
+          "type": "object",
+          "description": "Identitas pegawai pelaksana perjalanan dinas"
+        },
+        "pengikut": {
+          "type": "array",
+          "description": "Daftar pegawai pengikut perjalanan dinas (maksimal 15 orang)"
+        },
+        "dasarSurat": {
+          "type": "string",
+          "description": "Dasar penugasan perjalanan dinas",
+          "maxLength": 1000
+        },
+        "maksudPerjalanan": {
+          "type": "string",
+          "description": "Uraian maksud dan tujuan perjalanan dinas",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "kotaAsal": {
+          "type": "string",
+          "description": "Tempat berangkat",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "provinsiTujuan": {
+          "type": "string",
+          "description": "Provinsi tujuan (acuan SBM)",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kotaTujuan": {
+          "type": "string",
+          "description": "Kota atau kabupaten tujuan",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "modaTransportasi": {
+          "type": "string",
+          "description": "Alat angkutan yang dipergunakan",
+          "enum": [
+            "Pesawat Udara",
+            "Kereta Api",
+            "Kendaraan Dinas",
+            "Transportasi Darat / Bus"
+          ]
+        },
+        "tingkatBiaya": {
+          "type": "string",
+          "description": "Tingkat biaya perjalanan dinas",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "tanggalBerangkat": {
+          "type": "string",
+          "description": "Tanggal berangkat (YYYY-MM-DD)",
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "tanggalKembali": {
+          "type": "string",
+          "description": "Tanggal kembali (YYYY-MM-DD)",
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "lamaHari": {
+          "type": "integer",
+          "description": "Durasi perjalanan dinas dalam hari"
+        },
+        "kodeAkun": {
+          "type": "string",
+          "description": "Kode akun pembebanan anggaran",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "pejabatPenandatangan": {
+          "type": "object",
+          "description": "Identitas pejabat pemberi tugas penandatangan Surat Tugas"
+        },
+        "ppk": {
+          "type": "object",
+          "description": "Identitas Pejabat Pembuat Komitmen (PPK)"
+        },
+        "biaya": {
+          "type": "object",
+          "description": "Rincian biaya SBM/SSH dan pengeluaran riil"
+        },
+        "tte": {
+          "type": "object",
+          "description": "Metadata tanda tangan elektronik dan digest SHA-256"
+        },
+        "lpj": {
+          "type": "object",
+          "description": "Laporan Pertanggungjawaban (LPJ) dan bukti pendukung"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat dokumen dibuat"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat dokumen terakhir diperbarui"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "nomorSuratTugas",
+        "nomorSppd",
+        "tanggalSurat",
+        "status",
+        "pelaksana",
+        "pengikut",
+        "dasarSurat",
+        "maksudPerjalanan",
+        "kotaAsal",
+        "provinsiTujuan",
+        "kotaTujuan",
+        "modaTransportasi",
+        "tingkatBiaya",
+        "tanggalBerangkat",
+        "tanggalKembali",
+        "lamaHari",
+        "kodeAkun",
+        "pejabatPenandatangan",
+        "ppk",
+        "biaya",
+        "tte",
+        "lpj",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InstansiProfile": {
+      "title": "InstansiProfile",
+      "description": "Profil instansi, kop surat, dan pejabat penandatangan default.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik profil instansi",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "namaInstansiInduk": {
+          "type": "string",
+          "description": "Nama instansi induk",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "namaUnitKerja": {
+          "type": "string",
+          "description": "Nama unit kerja atau sekolah",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "alamat": {
+          "type": "string",
+          "description": "Alamat lengkap instansi",
+          "maxLength": 400
+        },
+        "telepon": {
+          "type": "string",
+          "description": "Nomor telepon instansi",
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "description": "Alamat email instansi",
+          "maxLength": 120
+        },
+        "website": {
+          "type": "string",
+          "description": "Laman resmi instansi",
+          "maxLength": 200
+        },
+        "kotaKedudukan": {
+          "type": "string",
+          "description": "Kota kedudukan instansi",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kodeSatker": {
+          "type": "string",
+          "description": "Kode Satker / DIPA",
+          "maxLength": 60
+        },
+        "kopSuratImage": {
+          "type": "string",
+          "description": "Data URI gambar kop surat terkompresi (maksimal 750KB)",
+          "maxLength": 750000
+        },
+        "pejabatDefault": {
+          "type": "object",
+          "description": "Pejabat pemberi tugas default"
+        },
+        "ppkDefault": {
+          "type": "object",
+          "description": "Pejabat Pembuat Komitmen (PPK) default"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil dibuat"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil diperbarui"
+        }
+      },
+      "required": [
+        "ownerId",
+        "namaInstansiInduk",
+        "namaUnitKerja",
+        "alamat",
+        "telepon",
+        "email",
+        "website",
+        "kotaKedudukan",
+        "kodeSatker",
+        "pejabatDefault",
+        "ppkDefault",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SharedLaporan": {
+      "title": "SharedLaporan",
+      "description": "Tautan berbagi aman (capability token) agar pelaksana dan pengikut perjalanan dinas dapat mengisi laporan masing-masing.",
+      "type": "object",
+      "properties": {
+        "shareToken": {
+          "type": "string",
+          "description": "Token acak minimal 24 karakter untuk akses tautan laporan",
+          "minLength": 24,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID operator/pemilik SPPD",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recordId": {
+          "type": "string",
+          "description": "ID dokumen SPPD terkait",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Menandakan apakah tautan berbagi masih aktif"
+        },
+        "nomorSuratTugas": {
+          "type": "string",
+          "description": "Nomor resmi Surat Tugas",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "nomorSppd": {
+          "type": "string",
+          "description": "Nomor resmi SPPD",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "tanggalSurat": {
+          "type": "string",
+          "description": "Tanggal penerbitan surat",
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "dasarSurat": {
+          "type": "string",
+          "description": "Dasar penugasan perjalanan dinas",
+          "maxLength": 1000
+        },
+        "maksudPerjalanan": {
+          "type": "string",
+          "description": "Uraian maksud perjalanan dinas",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "kotaAsal": {
+          "type": "string",
+          "description": "Tempat berangkat",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "provinsiTujuan": {
+          "type": "string",
+          "description": "Provinsi tujuan",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kotaTujuan": {
+          "type": "string",
+          "description": "Kota/kabupaten tujuan",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "modaTransportasi": {
+          "type": "string",
+          "description": "Alat angkutan yang digunakan",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tanggalBerangkat": {
+          "type": "string",
+          "description": "Tanggal berangkat",
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "tanggalKembali": {
+          "type": "string",
+          "description": "Tanggal kembali",
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "lamaHari": {
+          "type": "integer",
+          "description": "Durasi perjalanan dalam hari"
+        },
+        "pelaksana": {
+          "type": "object",
+          "description": "Data pelaksana utama"
+        },
+        "pengikut": {
+          "type": "array",
+          "description": "Daftar pengikut perjalanan dinas"
+        },
+        "pejabatPenandatangan": {
+          "type": "object",
+          "description": "Pejabat penandatangan Surat Tugas"
+        },
+        "instansiRingkas": {
+          "type": "object",
+          "description": "Informasi kop surat dan unit kerja instansi"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembuatan tautan"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembaruan tautan"
+        }
+      },
+      "required": [
+        "shareToken",
+        "ownerId",
+        "recordId",
+        "active",
+        "nomorSuratTugas",
+        "nomorSppd",
+        "tanggalSurat",
+        "dasarSurat",
+        "maksudPerjalanan",
+        "kotaAsal",
+        "provinsiTujuan",
+        "kotaTujuan",
+        "modaTransportasi",
+        "tanggalBerangkat",
+        "tanggalKembali",
+        "lamaHari",
+        "pelaksana",
+        "pengikut",
+        "pejabatPenandatangan",
+        "instansiRingkas",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SharedLaporanSubmission": {
+      "title": "SharedLaporanSubmission",
+      "description": "Laporan perjalanan dinas individual yang dikirim oleh pelaksana atau pengikut melalui tautan berbagi.",
+      "type": "object",
+      "properties": {
+        "submissionId": {
+          "type": "string",
+          "description": "ID unik pelapor dalam perjalanan ini (utama atau pengikut_<id>)",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^(utama|pengikut_[a-zA-Z0-9_\\-]+)$"
+        },
+        "shareToken": {
+          "type": "string",
+          "description": "Token tautan berbagi induk",
+          "minLength": 24,
+          "maxLength": 128
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik SPPD",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "recordId": {
+          "type": "string",
+          "description": "ID dokumen SPPD",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "peran": {
+          "type": "string",
+          "description": "Peran pegawai dalam penugasan",
+          "enum": ["Pelaksana Utama", "Pengikut"]
+        },
+        "pelaporNama": {
+          "type": "string",
+          "description": "Nama pegawai pelapor",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "pelaporNip": {
+          "type": "string",
+          "description": "NIP pegawai pelapor",
+          "maxLength": 64
+        },
+        "pelaporJabatan": {
+          "type": "string",
+          "description": "Jabatan pegawai pelapor",
+          "maxLength": 160
+        },
+        "pelaporPangkat": {
+          "type": "string",
+          "description": "Pangkat/Golongan pegawai pelapor",
+          "maxLength": 120
+        },
+        "tanggalLaporan": {
+          "type": "string",
+          "description": "Tanggal laporan dibuat",
+          "maxLength": 32
+        },
+        "instansiTujuan": {
+          "type": "string",
+          "description": "Instansi/tempat yang dikunjungi",
+          "maxLength": 300
+        },
+        "pejabatDitemui": {
+          "type": "string",
+          "description": "Pejabat yang ditemui",
+          "maxLength": 300
+        },
+        "pendahuluan": {
+          "type": "string",
+          "description": "Narasi pendahuluan laporan",
+          "maxLength": 4000
+        },
+        "ringkasanKegiatan": {
+          "type": "string",
+          "description": "Ringkasan pelaksanaan kegiatan",
+          "maxLength": 6000
+        },
+        "uraianHarian": {
+          "type": "array",
+          "description": "Daftar kronologi kegiatan harian"
+        },
+        "hasilDicapai": {
+          "type": "string",
+          "description": "Hasil yang dicapai",
+          "maxLength": 6000
+        },
+        "kendalaHambatan": {
+          "type": "string",
+          "description": "Kendala atau hambatan di lapangan",
+          "maxLength": 4000
+        },
+        "saranTindakLanjut": {
+          "type": "string",
+          "description": "Saran dan tindak lanjut",
+          "maxLength": 4000
+        },
+        "penutup": {
+          "type": "string",
+          "description": "Kalimat penutup laporan",
+          "maxLength": 3000
+        },
+        "dokumentasiFoto": {
+          "type": "array",
+          "description": "Lampiran foto dokumentasi kegiatan (maksimal 3)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat laporan pertama kali dikirim"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat laporan terakhir diperbarui"
+        }
+      },
+      "required": [
+        "submissionId",
+        "shareToken",
+        "ownerId",
+        "recordId",
+        "peran",
+        "pelaporNama",
+        "pelaporNip",
+        "pelaporJabatan",
+        "tanggalLaporan",
+        "instansiTujuan",
+        "pejabatDitemui",
+        "pendahuluan",
+        "ringkasanKegiatan",
+        "uraianHarian",
+        "hasilDicapai",
+        "kendalaHambatan",
+        "saranTindakLanjut",
+        "penutup",
+        "dokumentasiFoto",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/sppdRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/SppdRecord" },
+      "description": "Daftar dokumen perjalanan dinas milik pengguna terautentikasi."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/InstansiProfile" },
+      "description": "Pengaturan profil instansi dan kop surat milik pengguna (dokumen instansi)."
+    },
+    "/sharedLaporan/{shareToken}": {
+      "schema": { "$ref": "#/entities/SharedLaporan" },
+      "description": "Tautan berbagi laporan perjalanan dinas berbasis token rahasia."
+    },
+    "/sharedLaporan/{shareToken}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/SharedLaporanSubmission" },
+      "description": "Laporan perjalanan dinas individual dari masing-masing pelaksana atau pengikut."
+    }
+  }
+}

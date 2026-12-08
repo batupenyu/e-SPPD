@@ -1,0 +1,6 @@
+{
+  "name": "e-SPPD Terpadu",
+  "description": "Sistem Administrasi Perjalanan Dinas Digital Terintegrasi dengan Kalkulasi Biaya SBM Otomatis, Laporan Pertanggungjawaban (LPJ), dan Surat Tugas Bertanda Tangan Digital Terverifikasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

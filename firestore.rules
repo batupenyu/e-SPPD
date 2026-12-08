@@ -1,0 +1,611 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // === Global Hardened Primitives ===
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidShareToken(token) {
+      return token is string &&
+        token.size() >= 24 &&
+        token.size() <= 128 &&
+        token.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          request.auth.token.email == 'babelhendri@gmail.com' &&
+          request.auth.token.email_verified == true
+        ) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // === Validation Blueprints ===
+    function isValidSppdRecord(data, userId, recordId) {
+      return data.keys().hasAll([
+        'id',
+        'ownerId',
+        'nomorSuratTugas',
+        'nomorSppd',
+        'tanggalSurat',
+        'status',
+        'pelaksana',
+        'pengikut',
+        'dasarSurat',
+        'maksudPerjalanan',
+        'kotaAsal',
+        'provinsiTujuan',
+        'kotaTujuan',
+        'modaTransportasi',
+        'tingkatBiaya',
+        'tanggalBerangkat',
+        'tanggalKembali',
+        'lamaHari',
+        'kodeAkun',
+        'pejabatPenandatangan',
+        'ppk',
+        'biaya',
+        'tte',
+        'lpj',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'ownerId',
+        'nomorSuratTugas',
+        'nomorSppd',
+        'tanggalSurat',
+        'status',
+        'jenisPerjalanan',
+        'pelaksana',
+        'pengikut',
+        'dasarSurat',
+        'maksudPerjalanan',
+        'kotaAsal',
+        'provinsiTujuan',
+        'kotaTujuan',
+        'modaTransportasi',
+        'tingkatBiaya',
+        'tanggalBerangkat',
+        'tanggalKembali',
+        'lamaHari',
+        'kodeAkun',
+        'pejabatPenandatangan',
+        'ppk',
+        'biaya',
+        'tte',
+        'lpj',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.id == recordId &&
+      isValidId(data.ownerId) &&
+      data.ownerId == userId &&
+      data.nomorSuratTugas is string &&
+      data.nomorSuratTugas.size() >= 1 &&
+      data.nomorSuratTugas.size() <= 120 &&
+      data.nomorSppd is string &&
+      data.nomorSppd.size() >= 1 &&
+      data.nomorSppd.size() <= 120 &&
+      data.tanggalSurat is string &&
+      data.tanggalSurat.size() >= 8 &&
+      data.tanggalSurat.size() <= 32 &&
+      data.status is string &&
+      data.status in ['Draft', 'Menunggu TTE', 'Terverifikasi', 'LPJ Selesai'] &&
+      (!('jenisPerjalanan' in data) || (
+        data.jenisPerjalanan is string &&
+        data.jenisPerjalanan in ['Luar Provinsi', 'Dalam Provinsi', 'Dalam Kota', 'Diklat']
+      )) &&
+      data.pelaksana is map &&
+      data.pelaksana.keys().hasAll(['nama', 'nip', 'pangkat', 'golongan', 'jabatan', 'unitKerja']) &&
+      data.pelaksana.keys().hasOnly(['nama', 'nip', 'pangkat', 'golongan', 'jabatan', 'unitKerja']) &&
+      data.pelaksana.nama is string && data.pelaksana.nama.size() >= 1 && data.pelaksana.nama.size() <= 160 &&
+      data.pelaksana.nip is string && data.pelaksana.nip.size() >= 1 && data.pelaksana.nip.size() <= 64 &&
+      data.pelaksana.pangkat is string && data.pelaksana.pangkat.size() <= 120 &&
+      data.pelaksana.golongan is string && data.pelaksana.golongan in ['Golongan I', 'Golongan II', 'Golongan III', 'Golongan IV', 'Eselon I/II'] &&
+      data.pelaksana.jabatan is string && data.pelaksana.jabatan.size() <= 160 &&
+      data.pelaksana.unitKerja is string && data.pelaksana.unitKerja.size() <= 240 &&
+      data.pengikut is list &&
+      data.pengikut.size() <= 15 &&
+      (data.pengikut.size() == 0 || data.pengikut[0] is map) &&
+      data.dasarSurat is string && data.dasarSurat.size() <= 1000 &&
+      data.maksudPerjalanan is string && data.maksudPerjalanan.size() >= 1 && data.maksudPerjalanan.size() <= 1000 &&
+      data.kotaAsal is string && data.kotaAsal.size() >= 1 && data.kotaAsal.size() <= 120 &&
+      data.provinsiTujuan is string && data.provinsiTujuan.size() >= 1 && data.provinsiTujuan.size() <= 120 &&
+      data.kotaTujuan is string && data.kotaTujuan.size() >= 1 && data.kotaTujuan.size() <= 120 &&
+      data.modaTransportasi is string &&
+      data.modaTransportasi in ['Pesawat Udara', 'Kereta Api', 'Kendaraan Dinas', 'Transportasi Darat / Bus'] &&
+      data.tingkatBiaya is string && data.tingkatBiaya.size() >= 1 && data.tingkatBiaya.size() <= 120 &&
+      data.tanggalBerangkat is string && data.tanggalBerangkat.size() >= 8 && data.tanggalBerangkat.size() <= 32 &&
+      data.tanggalKembali is string && data.tanggalKembali.size() >= 8 && data.tanggalKembali.size() <= 32 &&
+      data.lamaHari is int && data.lamaHari >= 1 && data.lamaHari <= 365 &&
+      data.kodeAkun is string && data.kodeAkun.size() >= 1 && data.kodeAkun.size() <= 200 &&
+      data.pejabatPenandatangan is map &&
+      data.ppk is map &&
+      data.biaya is map &&
+      data.tte is map &&
+      data.lpj is map &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidInstansiProfile(data, userId) {
+      return data.keys().hasAll([
+        'ownerId',
+        'namaInstansiInduk',
+        'namaUnitKerja',
+        'alamat',
+        'telepon',
+        'email',
+        'website',
+        'kotaKedudukan',
+        'kodeSatker',
+        'pejabatDefault',
+        'ppkDefault',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId',
+        'namaInstansiInduk',
+        'namaUnitKerja',
+        'alamat',
+        'telepon',
+        'email',
+        'website',
+        'kotaKedudukan',
+        'kodeSatker',
+        'kopSuratImage',
+        'pejabatDefault',
+        'ppkDefault',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.ownerId) &&
+      data.ownerId == userId &&
+      data.namaInstansiInduk is string && data.namaInstansiInduk.size() >= 1 && data.namaInstansiInduk.size() <= 240 &&
+      data.namaUnitKerja is string && data.namaUnitKerja.size() >= 1 && data.namaUnitKerja.size() <= 240 &&
+      data.alamat is string && data.alamat.size() <= 400 &&
+      data.telepon is string && data.telepon.size() <= 60 &&
+      data.email is string && data.email.size() <= 120 &&
+      data.website is string && data.website.size() <= 200 &&
+      data.kotaKedudukan is string && data.kotaKedudukan.size() >= 1 && data.kotaKedudukan.size() <= 120 &&
+      data.kodeSatker is string && data.kodeSatker.size() <= 60 &&
+      (!('kopSuratImage' in data) || (
+        data.kopSuratImage is string &&
+        data.kopSuratImage.size() <= 750000
+      )) &&
+      data.pejabatDefault is map &&
+      data.ppkDefault is map &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSharedLaporan(data, shareToken) {
+      return data.keys().hasAll([
+        'shareToken',
+        'ownerId',
+        'recordId',
+        'active',
+        'nomorSuratTugas',
+        'nomorSppd',
+        'tanggalSurat',
+        'dasarSurat',
+        'maksudPerjalanan',
+        'kotaAsal',
+        'provinsiTujuan',
+        'kotaTujuan',
+        'modaTransportasi',
+        'tanggalBerangkat',
+        'tanggalKembali',
+        'lamaHari',
+        'pelaksana',
+        'pengikut',
+        'pejabatPenandatangan',
+        'instansiRingkas',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'shareToken',
+        'ownerId',
+        'recordId',
+        'active',
+        'nomorSuratTugas',
+        'nomorSppd',
+        'tanggalSurat',
+        'dasarSurat',
+        'maksudPerjalanan',
+        'kotaAsal',
+        'provinsiTujuan',
+        'kotaTujuan',
+        'modaTransportasi',
+        'tanggalBerangkat',
+        'tanggalKembali',
+        'lamaHari',
+        'pelaksana',
+        'pengikut',
+        'pejabatPenandatangan',
+        'instansiRingkas',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidShareToken(data.shareToken) &&
+      data.shareToken == shareToken &&
+      isValidId(data.ownerId) &&
+      isValidId(data.recordId) &&
+      data.active is bool &&
+      data.nomorSuratTugas is string && data.nomorSuratTugas.size() >= 1 && data.nomorSuratTugas.size() <= 120 &&
+      data.nomorSppd is string && data.nomorSppd.size() >= 1 && data.nomorSppd.size() <= 120 &&
+      data.tanggalSurat is string && data.tanggalSurat.size() >= 8 && data.tanggalSurat.size() <= 32 &&
+      data.dasarSurat is string && data.dasarSurat.size() <= 1000 &&
+      data.maksudPerjalanan is string && data.maksudPerjalanan.size() >= 1 && data.maksudPerjalanan.size() <= 1000 &&
+      data.kotaAsal is string && data.kotaAsal.size() >= 1 && data.kotaAsal.size() <= 120 &&
+      data.provinsiTujuan is string && data.provinsiTujuan.size() >= 1 && data.provinsiTujuan.size() <= 120 &&
+      data.kotaTujuan is string && data.kotaTujuan.size() >= 1 && data.kotaTujuan.size() <= 120 &&
+      data.modaTransportasi is string && data.modaTransportasi.size() >= 1 && data.modaTransportasi.size() <= 80 &&
+      data.tanggalBerangkat is string && data.tanggalBerangkat.size() >= 8 && data.tanggalBerangkat.size() <= 32 &&
+      data.tanggalKembali is string && data.tanggalKembali.size() >= 8 && data.tanggalKembali.size() <= 32 &&
+      data.lamaHari is int && data.lamaHari >= 1 && data.lamaHari <= 365 &&
+      data.pelaksana is map &&
+      data.pengikut is list &&
+      data.pengikut.size() <= 15 &&
+      (data.pengikut.size() == 0 || data.pengikut[0] is map) &&
+      data.pejabatPenandatangan is map &&
+      data.instansiRingkas is map &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSharedSubmission(data, shareToken, submissionId) {
+      return data.keys().hasAll([
+        'submissionId',
+        'shareToken',
+        'ownerId',
+        'recordId',
+        'peran',
+        'pelaporNama',
+        'pelaporNip',
+        'pelaporJabatan',
+        'tanggalLaporan',
+        'instansiTujuan',
+        'pejabatDitemui',
+        'pendahuluan',
+        'ringkasanKegiatan',
+        'uraianHarian',
+        'hasilDicapai',
+        'kendalaHambatan',
+        'saranTindakLanjut',
+        'penutup',
+        'dokumentasiFoto',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'submissionId',
+        'shareToken',
+        'ownerId',
+        'recordId',
+        'peran',
+        'pelaporNama',
+        'pelaporNip',
+        'pelaporJabatan',
+        'pelaporPangkat',
+        'tanggalLaporan',
+        'instansiTujuan',
+        'pejabatDitemui',
+        'pendahuluan',
+        'ringkasanKegiatan',
+        'uraianHarian',
+        'hasilDicapai',
+        'kendalaHambatan',
+        'saranTindakLanjut',
+        'penutup',
+        'dokumentasiFoto',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.submissionId) &&
+      data.submissionId == submissionId &&
+      isValidShareToken(data.shareToken) &&
+      data.shareToken == shareToken &&
+      isValidId(data.ownerId) &&
+      isValidId(data.recordId) &&
+      data.peran is string && data.peran in ['Pelaksana Utama', 'Pengikut'] &&
+      data.pelaporNama is string && data.pelaporNama.size() >= 1 && data.pelaporNama.size() <= 160 &&
+      data.pelaporNip is string && data.pelaporNip.size() <= 64 &&
+      data.pelaporJabatan is string && data.pelaporJabatan.size() <= 160 &&
+      (!('pelaporPangkat' in data) || (data.pelaporPangkat is string && data.pelaporPangkat.size() <= 120)) &&
+      data.tanggalLaporan is string && data.tanggalLaporan.size() <= 32 &&
+      data.instansiTujuan is string && data.instansiTujuan.size() <= 300 &&
+      data.pejabatDitemui is string && data.pejabatDitemui.size() <= 300 &&
+      data.pendahuluan is string && data.pendahuluan.size() <= 4000 &&
+      data.ringkasanKegiatan is string && data.ringkasanKegiatan.size() <= 6000 &&
+      data.uraianHarian is list && data.uraianHarian.size() <= 30 &&
+      (data.uraianHarian.size() == 0 || data.uraianHarian[0] is map) &&
+      data.hasilDicapai is string && data.hasilDicapai.size() <= 6000 &&
+      data.kendalaHambatan is string && data.kendalaHambatan.size() <= 4000 &&
+      data.saranTindakLanjut is string && data.saranTindakLanjut.size() <= 4000 &&
+      data.penutup is string && data.penutup.size() <= 3000 &&
+      data.dokumentasiFoto is list && data.dokumentasiFoto.size() <= 3 &&
+      (data.dokumentasiFoto.size() == 0 || data.dokumentasiFoto[0] is map) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // === User-Scoped SPPD Records ===
+    match /users/{userId}/sppdRecords/{recordId} {
+      allow get: if isValidId(userId) && isValidId(recordId) && (isOwner(userId) || isAdmin());
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+
+      allow create: if isValidId(userId) &&
+        isValidId(recordId) &&
+        isOwner(userId) &&
+        isValidSppdRecord(incoming(), userId, recordId) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isValidId(recordId) &&
+        isSignedIn() &&
+        isValidSppdRecord(incoming(), userId, recordId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            existing().status != 'LPJ Selesai' &&
+            (
+              // Action 1: Sign TTE
+              (
+                !existing().tte.signed &&
+                incoming().tte.signed == true &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['status', 'pejabatPenandatangan', 'tte', 'updatedAt'])
+              ) ||
+              // Action 2: Update Rincian Biaya
+              incoming().diff(existing()).affectedKeys().hasOnly(['biaya', 'lamaHari', 'lpj', 'updatedAt']) ||
+              // Action 3: Submit / Approve LPJ
+              incoming().diff(existing()).affectedKeys().hasOnly(['lpj', 'status', 'updatedAt']) ||
+              // Action 4: Edit Perjalanan Dinas
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'nomorSuratTugas',
+                'nomorSppd',
+                'tanggalSurat',
+                'status',
+                'jenisPerjalanan',
+                'pelaksana',
+                'pengikut',
+                'dasarSurat',
+                'maksudPerjalanan',
+                'kotaAsal',
+                'provinsiTujuan',
+                'kotaTujuan',
+                'modaTransportasi',
+                'tingkatBiaya',
+                'tanggalBerangkat',
+                'tanggalKembali',
+                'lamaHari',
+                'kodeAkun',
+                'pejabatPenandatangan',
+                'ppk',
+                'biaya',
+                'tte',
+                'lpj',
+                'updatedAt'
+              ])
+            )
+          )
+        );
+
+      allow delete: if isValidId(userId) &&
+        isValidId(recordId) &&
+        (isAdmin() || (isOwner(userId) && existing().status != 'LPJ Selesai'));
+    }
+
+    // === User-Scoped Instansi Settings ===
+    match /users/{userId}/settings/{settingId} {
+      allow get: if isValidId(userId) && settingId == 'instansi' && (isOwner(userId) || isAdmin());
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+
+      allow create: if isValidId(userId) &&
+        settingId == 'instansi' &&
+        isOwner(userId) &&
+        isValidInstansiProfile(incoming(), userId) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        settingId == 'instansi' &&
+        isSignedIn() &&
+        isValidInstansiProfile(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'namaInstansiInduk',
+              'namaUnitKerja',
+              'alamat',
+              'telepon',
+              'email',
+              'website',
+              'kotaKedudukan',
+              'kodeSatker',
+              'kopSuratImage',
+              'pejabatDefault',
+              'ppkDefault',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // === Capability-Token Shared Laporan Links ===
+    match /sharedLaporan/{shareToken} {
+      allow get: if isValidShareToken(shareToken) && (
+        (resource != null && existing().active == true) ||
+        (isSignedIn() && (isAdmin() || (resource != null && existing().ownerId == request.auth.uid)))
+      );
+      allow list: if false;
+
+      allow create: if isValidShareToken(shareToken) &&
+        isSignedIn() &&
+        isValidSharedLaporan(incoming(), shareToken) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidShareToken(shareToken) &&
+        isSignedIn() &&
+        isValidSharedLaporan(incoming(), shareToken) &&
+        (isAdmin() || existing().ownerId == request.auth.uid) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().recordId == existing().recordId &&
+        incoming().shareToken == existing().shareToken &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'active',
+          'nomorSuratTugas',
+          'nomorSppd',
+          'tanggalSurat',
+          'dasarSurat',
+          'maksudPerjalanan',
+          'kotaAsal',
+          'provinsiTujuan',
+          'kotaTujuan',
+          'modaTransportasi',
+          'tanggalBerangkat',
+          'tanggalKembali',
+          'lamaHari',
+          'pelaksana',
+          'pengikut',
+          'pejabatPenandatangan',
+          'instansiRingkas',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidShareToken(shareToken) &&
+        isSignedIn() &&
+        (isAdmin() || existing().ownerId == request.auth.uid);
+
+      // Individual Employee Report Submissions under a Shared Link
+      match /submissions/{submissionId} {
+        allow get: if isValidShareToken(shareToken) &&
+          isValidId(submissionId) &&
+          submissionId.matches('^(utama|pengikut_[a-zA-Z0-9_\\-]+)$') &&
+          (
+            (
+              exists(/databases/$(database)/documents/sharedLaporan/$(shareToken)) &&
+              get(/databases/$(database)/documents/sharedLaporan/$(shareToken)).data.active == true
+            ) ||
+            (isSignedIn() && (isAdmin() || (resource != null && existing().ownerId == request.auth.uid)))
+          );
+
+        allow list: if isValidShareToken(shareToken) &&
+          isSignedIn() &&
+          existing().ownerId == request.auth.uid;
+
+        allow create: if isValidShareToken(shareToken) &&
+          isValidId(submissionId) &&
+          submissionId.matches('^(utama|pengikut_[a-zA-Z0-9_\\-]+)$') &&
+          isValidSharedSubmission(incoming(), shareToken, submissionId) &&
+          exists(/databases/$(database)/documents/sharedLaporan/$(shareToken)) &&
+          get(/databases/$(database)/documents/sharedLaporan/$(shareToken)).data.active == true &&
+          incoming().ownerId == get(/databases/$(database)/documents/sharedLaporan/$(shareToken)).data.ownerId &&
+          incoming().recordId == get(/databases/$(database)/documents/sharedLaporan/$(shareToken)).data.recordId &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isValidShareToken(shareToken) &&
+          isValidId(submissionId) &&
+          submissionId.matches('^(utama|pengikut_[a-zA-Z0-9_\\-]+)$') &&
+          isValidSharedSubmission(incoming(), shareToken, submissionId) &&
+          exists(/databases/$(database)/documents/sharedLaporan/$(shareToken)) &&
+          get(/databases/$(database)/documents/sharedLaporan/$(shareToken)).data.active == true &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().recordId == existing().recordId &&
+          incoming().shareToken == existing().shareToken &&
+          incoming().submissionId == existing().submissionId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            isAdmin() ||
+            (isSignedIn() && existing().ownerId == request.auth.uid) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'peran',
+              'pelaporNama',
+              'pelaporNip',
+              'pelaporJabatan',
+              'pelaporPangkat',
+              'tanggalLaporan',
+              'instansiTujuan',
+              'pejabatDitemui',
+              'pendahuluan',
+              'ringkasanKegiatan',
+              'uraianHarian',
+              'hasilDicapai',
+              'kendalaHambatan',
+              'saranTindakLanjut',
+              'penutup',
+              'dokumentasiFoto',
+              'updatedAt'
+            ])
+          );
+
+        allow delete: if isValidShareToken(shareToken) &&
+          isValidId(submissionId) &&
+          isSignedIn() &&
+          (isAdmin() || existing().ownerId == request.auth.uid);
+      }
+    }
+
+    // === Admins Registry (Read-only for self, no client writes) ===
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isSignedIn() && request.auth.uid == adminUid;
+      allow list, write: if false;
+    }
+  }
+}
